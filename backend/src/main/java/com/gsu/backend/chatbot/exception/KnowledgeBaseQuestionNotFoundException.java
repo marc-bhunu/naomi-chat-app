@@ -6,11 +6,11 @@ import lombok.Getter;
 import java.util.List;
 
 @Getter
-public class KnowledgeBaseQuestionNotFound extends RuntimeException {
+public class KnowledgeBaseQuestionNotFoundException extends RuntimeException {
 
     public List<ApiErrorResponse.FieldError> fieldErrors;
 
-    public KnowledgeBaseQuestionNotFound(String field, String message) {
+    public KnowledgeBaseQuestionNotFoundException(String field, String message) {
         super(message);
         this.fieldErrors = List.of(ApiErrorResponse.FieldError.builder()
                 .field(field)
