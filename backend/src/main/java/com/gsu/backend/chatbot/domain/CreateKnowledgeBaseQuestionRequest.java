@@ -27,4 +27,7 @@ public class CreateKnowledgeBaseQuestionRequest {
 
     @NotBlank(message = "response cannot be blank")
     private String response;
+
+    @NotBlank(message = "keywords cannot be blank")
+    private String keywords;
 }
