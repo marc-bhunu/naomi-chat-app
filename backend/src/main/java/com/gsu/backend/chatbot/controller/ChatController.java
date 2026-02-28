@@ -1,4 +1,4 @@
-package com.gsu.backend.controller;
+package com.gsu.backend.chatbot.controller;
 
 
 import lombok.RequiredArgsConstructor;

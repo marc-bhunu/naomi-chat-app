@@ -1,4 +1,4 @@
-package com.gsu.backend.configuration;
+package com.gsu.backend.chatbot.configuration;
 
 
 import org.springframework.ai.chat.client.ChatClient;
