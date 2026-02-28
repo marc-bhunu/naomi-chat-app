@@ -1,9 +1,10 @@
 package com.gsu.backend.chatbot.domain.entities;
 
 
-import com.gsu.backend.chatbot.domain.enums.KnowledgeType;
+import com.gsu.backend.chatbot.domain.enums.Category;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -14,6 +15,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Builder
 @Table(name = "knowledge_base")
 public class KnowledgeBase {
     @Id
@@ -22,7 +24,7 @@ public class KnowledgeBase {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "category", nullable = false)
-    private KnowledgeType knowledgeType;
+    private Category category;
 
     @Column(name = "question", nullable = false)
     private String question;

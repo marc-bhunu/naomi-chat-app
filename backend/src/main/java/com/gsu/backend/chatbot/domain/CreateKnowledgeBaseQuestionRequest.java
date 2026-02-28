@@ -1,7 +1,7 @@
 package com.gsu.backend.chatbot.domain;
 
 
-import com.gsu.backend.chatbot.domain.enums.KnowledgeType;
+import com.gsu.backend.chatbot.domain.enums.Category;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -19,8 +19,8 @@ import lombok.NoArgsConstructor;
 public class CreateKnowledgeBaseQuestionRequest {
 
 
-    @NotNull(message = "knowledgeType cannot be null")
-    private KnowledgeType knowledgeType;
+    @NotNull(message = "category cannot be null")
+    private Category category;
 
     @NotBlank(message = "question cannot be blank")
     private String question;
