@@ -1,0 +1,29 @@
+
+### GET REQUEST TO GET ALL THE PAGINATED KNOWLEDGE BASE QUESTIONS
+GET http://localhost:8080/api/v1/faqs?pageNo=2&pageSize=20
+
+### ADMIN CREATE QUESTION FOR THE ADMIN
+POST http://localhost:8080/api/v1/faqs/admin
+Content-Type: application/json
+
+{
+  "question": "Do you offer postgraduate studies?",
+  "category": "ADMISSIONS",
+  "response": "Yes we offer post graduate studies in Accounting, Business Studies and Mathematics",
+  "keywords": "postgraduate, postgraduate studies, postgraduate in accounting, postgraduate studies in finance"
+}
+
+###ADMIN UPDATE A QUESTION
+@id =345c72ea-2528-44ba-a539-b0c44aa1f71e
+PUT http://localhost:8080/api/v1/faqs/admin/{{id}}
+Content-Type: application/json
+
+{
+  "question": "Do you offer postgraduate studies?",
+  "category": "ADMISSIONS",
+  "response": "Yes we offer post graduate studies in Accounting, Business Studies and Mathematics",
+  "keywords": "postgraduate, postgraduate studies, postgraduate in accounting, masters, mater"
+}
+
+### ADMIN DELETE A QUESTION
+DELETE http://localhost:8080/api/v1/faqs/admin/{{id}}
