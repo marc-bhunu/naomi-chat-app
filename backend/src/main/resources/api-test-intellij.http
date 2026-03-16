@@ -36,7 +36,7 @@ Content-Type: application/json
 
 {
   "sender": "USER",
-  "content": "How do I pay my fees?"
+  "content": "Do you offer any postgraduate studies "
 }
 
 ### Test Chat Session

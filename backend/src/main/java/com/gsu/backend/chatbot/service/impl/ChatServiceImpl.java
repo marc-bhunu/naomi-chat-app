@@ -60,46 +60,53 @@ public class ChatServiceImpl implements ChatService {
         };
     }
 
-    @Transactional
-    @Override
-    public ChatMessage chat(CreateChatSessionRequest sessionRequest,
-                            CreateMessageRequest messageRequest) {
 
-        ChatSession chatSession = fetchChatSession(sessionRequest.getSessionId());
-
+    private void saveUserMessage(ChatSession chatSession, CreateMessageRequest messageRequest){
         ChatMessage userMessage = ChatMessage.builder()
                 .chatSession(chatSession)
                 .sender(SenderType.USER)
                 .content(messageRequest.getContent())
                 .build();
-
         chatMessageRepository.save(userMessage);
+    }
 
+    private List<ChatMessage> getChatHistory(ChatSession chatSession){
         List<ChatMessage> history = chatMessageRepository
-                        .findTop20ByChatSessionOrderByCreatedAtDesc(chatSession);
+                .findTop20ByChatSessionOrderByCreatedAtDesc(chatSession);
+          Collections.reverse(history);
+          return history;
+    }
 
-        Collections.reverse(history);
-
-
-        List<Message> messages = history.stream()
+    private List<Message> convertMessagesToSpringMessages(List<ChatMessage> chatHistory){
+        return chatHistory.stream()
                 .map(this::convertToSpringMessage)
                 .toList();
+    }
 
+
+    private ChatMessage sendAIPromptMessage(List<Message> messages, ChatSession chatSession){
         String aiResponse = chatClient.prompt()
                 .advisors(this.advisor)
                 .messages(messages)
                 .call()
                 .content();
-
-        ChatMessage botMessage = ChatMessage
+        ChatMessage aiMessage = ChatMessage
                 .builder()
                 .chatSession(chatSession)
                 .sender(SenderType.BOT)
                 .content(aiResponse)
                 .build();
+        chatMessageRepository.save(aiMessage);
+        return aiMessage;
+    }
 
-        chatMessageRepository.save(botMessage);
-
-        return botMessage;
+    @Transactional
+    @Override
+    public ChatMessage chat(CreateChatSessionRequest sessionRequest, CreateMessageRequest messageRequest) {
+        ChatSession chatSession = fetchChatSession(sessionRequest.getSessionId());
+        saveUserMessage(chatSession, messageRequest);
+        List<ChatMessage> chatHistory = getChatHistory(chatSession);
+        List<Message> messages= convertMessagesToSpringMessages(chatHistory);
+        return sendAIPromptMessage(messages, chatSession);
     }
 }
