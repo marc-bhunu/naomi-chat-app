@@ -1,6 +1,6 @@
 
 ### GET REQUEST TO GET ALL THE PAGINATED KNOWLEDGE BASE QUESTIONS
-GET http://localhost:8080/api/v1/faqs?pageNo=2&pageSize=20
+GET http://localhost:8080/api/v1/faqs?pageNo=1&pageSize=20
 
 ### ADMIN CREATE QUESTION FOR THE ADMIN
 POST http://localhost:8080/api/v1/faqs/admin
@@ -14,12 +14,12 @@ Content-Type: application/json
 }
 
 ###ADMIN UPDATE A QUESTION
-@id =345c72ea-2528-44ba-a539-b0c44aa1f71e
+@id =9af65e7e-f229-4913-90e6-5a01f8d91c1b
 PUT http://localhost:8080/api/v1/faqs/admin/{{id}}
 Content-Type: application/json
 
 {
-  "question": "Do you offer postgraduate studies?",
+  "question": "Do you offer postgraduate studies yet?",
   "category": "ADMISSIONS",
   "response": "Yes we offer post graduate studies in Accounting, Business Studies and Mathematics",
   "keywords": "postgraduate, postgraduate studies, postgraduate in accounting, masters, mater"
@@ -29,5 +29,15 @@ Content-Type: application/json
 DELETE http://localhost:8080/api/v1/faqs/admin/{{id}}
 
 
-### TEST CHAT API
-GET http://localhost:8080/api/v1/chat
+### TEST CHAT ENDPOINT
+@sessionId=session001
+POST http://localhost:8080/api/v1/chat/{{sessionId}}
+Content-Type: application/json
+
+{
+  "sender": "USER",
+  "content": "How do I pay my fees?"
+}
+
+### Test Chat Session
+GET http://localhost:8080/api/v1/chat-session/{{sessionId}}

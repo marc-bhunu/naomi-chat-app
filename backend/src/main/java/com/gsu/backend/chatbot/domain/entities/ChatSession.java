@@ -1,20 +1,21 @@
 package com.gsu.backend.chatbot.domain.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+@Getter
+@Setter
 @Entity
 @Table(name = "chat_sessions")
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString
 public class ChatSession {
 
     @Id
@@ -32,6 +33,7 @@ public class ChatSession {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
+    //    @ToString.Exclude
     @OneToMany(mappedBy = "chatSession", cascade = CascadeType.ALL)
     private List<ChatMessage> messages;
 
@@ -57,4 +59,5 @@ public class ChatSession {
     public int hashCode() {
         return Objects.hash(id, sessionId, createdAt, updatedAt, messages);
     }
+
 }

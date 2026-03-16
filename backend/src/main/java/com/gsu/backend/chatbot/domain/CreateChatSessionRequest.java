@@ -1,6 +1,7 @@
 package com.gsu.backend.chatbot.domain;
 
 
+
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

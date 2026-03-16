@@ -1,6 +1,6 @@
 package com.gsu.backend.chatbot.exception;
 
-import com.gsu.backend.chatbot.domain.dto.ApiErrorResponse;
+import com.gsu.backend.chatbot.domain.dtos.ApiErrorResponse;
 import lombok.Getter;
 
 import java.util.List;
