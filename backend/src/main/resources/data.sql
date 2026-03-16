@@ -128,136 +128,136 @@ VALUES
  NOW(), NOW());
 
 
--- =========================================
--- CHAT SESSIONS
--- =========================================
-
-INSERT INTO chat_sessions (id, session_id, created_at, updated_at)
-VALUES
-    (gen_random_uuid(), 'SESSION-001', NOW(), NOW()),
-    (gen_random_uuid(), 'SESSION-002', NOW(), NOW()),
-    (gen_random_uuid(), 'SESSION-003', NOW(), NOW()),
-    (gen_random_uuid(), 'SESSION-004', NOW(), NOW()),
-    (gen_random_uuid(), 'SESSION-005', NOW(), NOW()),
-    (gen_random_uuid(), 'SESSION-006', NOW(), NOW()),
-    (gen_random_uuid(), 'SESSION-007', NOW(), NOW()),
-    (gen_random_uuid(), 'SESSION-008', NOW(), NOW()),
-    (gen_random_uuid(), 'SESSION-009', NOW(), NOW()),
-    (gen_random_uuid(), 'SESSION-010', NOW(), NOW());
-
-
--- =========================================
--- CHAT MESSAGES
--- =========================================
-
--- SESSION 001 (Admissions Inquiry)
-INSERT INTO chat_messages (id, chat_session_id, sender, content, created_at, updated_at)
-VALUES
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-001'),
-     'USER',
-     'How do I apply to GSU?',
-     NOW(), NOW()),
-
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-001'),
-     'BOT',
-     'You can download the application form from the GSU website and submit it to admissions@gsu.ac.zw.',
-     NOW(), NOW()),
-
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-001'),
-     'USER',
-     'When is the next intake?',
-     NOW(), NOW()),
-
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-001'),
-     'BOT',
-     'GSU usually has March and August intakes. Please confirm exact dates on the official website.',
-     NOW(), NOW());
-
-
--- SESSION 002 (Programmes Inquiry)
-
-INSERT INTO chat_messages (id, chat_session_id, sender, content, created_at, updated_at)
-VALUES
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-002'),
-     'USER',
-     'What programmes are offered at GSU?',
-     NOW(), NOW()),
-
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-002'),
-     'BOT',
-     'GSU offers programmes in Mining Engineering, Metallurgy, Agriculture, Marketing, Accounting and more.',
-     NOW(), NOW());
-
-
--- SESSION 003 (Fees Inquiry)
-
-INSERT INTO chat_messages (id, chat_session_id, sender, content, created_at, updated_at)
-VALUES
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-003'),
-     'USER',
-     'Where can I find the fees structure?',
-     NOW(), NOW()),
-
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-003'),
-     'BOT',
-     'The official fees structure is available on the GSU website under the Fees section.',
-     NOW(), NOW());
-
-
--- SESSION 004 (Library Inquiry)
-
-INSERT INTO chat_messages (id, chat_session_id, sender, content, created_at, updated_at)
-VALUES
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-004'),
-     'USER',
-     'How do I access library e-resources?',
-     NOW(), NOW()),
-
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-004'),
-     'BOT',
-     'You can access electronic resources using OpenAthens with your institutional credentials.',
-     NOW(), NOW());
-
-
--- SESSION 005 (ICT Support)
-
-INSERT INTO chat_messages (id, chat_session_id, sender, content, created_at, updated_at)
-VALUES
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-005'),
-     'USER',
-     'I cannot log into the student portal.',
-     NOW(), NOW()),
-
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-005'),
-     'BOT',
-     'Please verify your login credentials and contact ICT support if the issue persists.',
-     NOW(), NOW());
-
-
--- SESSION 006 (General Enquiry)
-
-INSERT INTO chat_messages (id, chat_session_id, sender, content, created_at, updated_at)
-VALUES
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-006'),
-     'USER',
-     'What is the contact number for GSU?',
-     NOW(), NOW()),
-
-    (gen_random_uuid(),
-     (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-006'),
-     'BOT',
-     'You can contact GSU at 08688009154 or email info@gsu.ac.zw.',
-     NOW(), NOW());
+-- -- =========================================
+-- -- CHAT SESSIONS
+-- -- =========================================
+--
+-- INSERT INTO chat_sessions (id, session_id, created_at, updated_at)
+-- VALUES
+--     (gen_random_uuid(), 'SESSION-001', NOW(), NOW()),
+--     (gen_random_uuid(), 'SESSION-002', NOW(), NOW()),
+--     (gen_random_uuid(), 'SESSION-003', NOW(), NOW()),
+--     (gen_random_uuid(), 'SESSION-004', NOW(), NOW()),
+--     (gen_random_uuid(), 'SESSION-005', NOW(), NOW()),
+--     (gen_random_uuid(), 'SESSION-006', NOW(), NOW()),
+--     (gen_random_uuid(), 'SESSION-007', NOW(), NOW()),
+--     (gen_random_uuid(), 'SESSION-008', NOW(), NOW()),
+--     (gen_random_uuid(), 'SESSION-009', NOW(), NOW()),
+--     (gen_random_uuid(), 'SESSION-010', NOW(), NOW());
+--
+--
+-- -- =========================================
+-- -- CHAT MESSAGES
+-- -- =========================================
+--
+-- -- SESSION 001 (Admissions Inquiry)
+-- INSERT INTO chat_messages (id, chat_session_id, sender, content, created_at, updated_at)
+-- VALUES
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-001'),
+--      'USER',
+--      'How do I apply to GSU?',
+--      NOW(), NOW()),
+--
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-001'),
+--      'BOT',
+--      'You can download the application form from the GSU website and submit it to admissions@gsu.ac.zw.',
+--      NOW(), NOW()),
+--
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-001'),
+--      'USER',
+--      'When is the next intake?',
+--      NOW(), NOW()),
+--
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-001'),
+--      'BOT',
+--      'GSU usually has March and August intakes. Please confirm exact dates on the official website.',
+--      NOW(), NOW());
+--
+--
+-- -- SESSION 002 (Programmes Inquiry)
+--
+-- INSERT INTO chat_messages (id, chat_session_id, sender, content, created_at, updated_at)
+-- VALUES
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-002'),
+--      'USER',
+--      'What programmes are offered at GSU?',
+--      NOW(), NOW()),
+--
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-002'),
+--      'BOT',
+--      'GSU offers programmes in Mining Engineering, Metallurgy, Agriculture, Marketing, Accounting and more.',
+--      NOW(), NOW());
+--
+--
+-- -- SESSION 003 (Fees Inquiry)
+--
+-- INSERT INTO chat_messages (id, chat_session_id, sender, content, created_at, updated_at)
+-- VALUES
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-003'),
+--      'USER',
+--      'Where can I find the fees structure?',
+--      NOW(), NOW()),
+--
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-003'),
+--      'BOT',
+--      'The official fees structure is available on the GSU website under the Fees section.',
+--      NOW(), NOW());
+--
+--
+-- -- SESSION 004 (Library Inquiry)
+--
+-- INSERT INTO chat_messages (id, chat_session_id, sender, content, created_at, updated_at)
+-- VALUES
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-004'),
+--      'USER',
+--      'How do I access library e-resources?',
+--      NOW(), NOW()),
+--
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-004'),
+--      'BOT',
+--      'You can access electronic resources using OpenAthens with your institutional credentials.',
+--      NOW(), NOW());
+--
+--
+-- -- SESSION 005 (ICT Support)
+--
+-- INSERT INTO chat_messages (id, chat_session_id, sender, content, created_at, updated_at)
+-- VALUES
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-005'),
+--      'USER',
+--      'I cannot log into the student portal.',
+--      NOW(), NOW()),
+--
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-005'),
+--      'BOT',
+--      'Please verify your login credentials and contact ICT support if the issue persists.',
+--      NOW(), NOW());
+--
+--
+-- -- SESSION 006 (General Enquiry)
+--
+-- INSERT INTO chat_messages (id, chat_session_id, sender, content, created_at, updated_at)
+-- VALUES
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-006'),
+--      'USER',
+--      'What is the contact number for GSU?',
+--      NOW(), NOW()),
+--
+--     (gen_random_uuid(),
+--      (SELECT id FROM chat_sessions WHERE session_id = 'SESSION-006'),
+--      'BOT',
+--      'You can contact GSU at 08688009154 or email info@gsu.ac.zw.',
+--      NOW(), NOW());

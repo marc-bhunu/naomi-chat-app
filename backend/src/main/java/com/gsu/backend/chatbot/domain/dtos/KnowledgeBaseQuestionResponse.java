@@ -1,4 +1,4 @@
-package com.gsu.backend.chatbot.domain.dto;
+package com.gsu.backend.chatbot.domain.dtos;
 
 
 import com.gsu.backend.chatbot.domain.enums.Category;

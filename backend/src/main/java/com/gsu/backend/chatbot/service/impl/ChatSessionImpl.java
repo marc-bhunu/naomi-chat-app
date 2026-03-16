@@ -1,11 +1,15 @@
 package com.gsu.backend.chatbot.service.impl;
 
-import com.gsu.backend.chatbot.domain.CreateChatSessionRequest;
+
+
 import com.gsu.backend.chatbot.domain.entities.ChatSession;
 import com.gsu.backend.chatbot.repository.ChatSessionRepository;
 import com.gsu.backend.chatbot.service.ChatSessionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+
 
 @Service
 @RequiredArgsConstructor
@@ -13,9 +17,14 @@ public class ChatSessionImpl implements ChatSessionService {
 
     private final ChatSessionRepository chatSessionRepository;
 
+
     @Override
-    public ChatSession saveSession(CreateChatSessionRequest createChatSessionRequest) {
-        return null;
+    public List<ChatSession> getAllChatSessions() {
+        return chatSessionRepository.findAll();
     }
 
+    @Override
+    public ChatSession getChatSession(String sessionId) {
+        return chatSessionRepository.findBySessionId(sessionId);
+    }
 }

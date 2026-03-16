@@ -3,20 +3,20 @@ package com.gsu.backend.chatbot.domain.entities;
 
 import com.gsu.backend.chatbot.domain.enums.Category;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 import java.util.UUID;
 
-@Data
+@Entity
+@Table(name = "knowledge_base")
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
-@Entity
-@Builder
-@Table(name = "knowledge_base")
+@Getter
+@Setter
+@ToString
 public class KnowledgeBase {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -29,10 +29,10 @@ public class KnowledgeBase {
     @Column(name = "question", nullable = false)
     private String question;
 
-    @Column(name = "response", columnDefinition = "TEXT" ,nullable = false)
+    @Column(name = "response", columnDefinition = "TEXT", nullable = false)
     private String response;
 
-    @Column(name = "keywords", columnDefinition = "TEXT",nullable = false)
+    @Column(name = "keywords", columnDefinition = "TEXT", nullable = false)
     private String keywords;
 
     @Column(name = "created_at", nullable = false)
@@ -53,5 +53,15 @@ public class KnowledgeBase {
         this.updatedAt = LocalDateTime.now();
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        KnowledgeBase that = (KnowledgeBase) o;
+        return Objects.equals(id, that.id) && category == that.category && Objects.equals(question, that.question) && Objects.equals(response, that.response) && Objects.equals(keywords, that.keywords) && Objects.equals(createdAt, that.createdAt) && Objects.equals(updatedAt, that.updatedAt);
+    }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, category, question, response, keywords, createdAt, updatedAt);
+    }
 }

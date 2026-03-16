@@ -2,7 +2,7 @@ package com.gsu.backend.chatbot.controller;
 
 
 import com.gsu.backend.chatbot.domain.CreateKnowledgeBaseQuestionRequest;
-import com.gsu.backend.chatbot.domain.dto.KnowledgeBaseQuestionResponse;
+import com.gsu.backend.chatbot.domain.dtos.KnowledgeBaseQuestionResponse;
 import com.gsu.backend.chatbot.domain.entities.KnowledgeBase;
 import com.gsu.backend.chatbot.mappers.KnowledgeBaseMapper;
 import com.gsu.backend.chatbot.service.KnowledgeBaseService;
@@ -56,3 +56,4 @@ public class KnowledgeBaseController {
         return ResponseEntity.noContent().build();
     }
 }
+

@@ -2,20 +2,19 @@ package com.gsu.backend.chatbot.domain.entities;
 
 import com.gsu.backend.chatbot.domain.enums.SenderType;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
 
 @Entity
+@Table(name = "chat_messages")
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
+@Setter
 @Builder
-@Table(name = "chat_messages")
-
 public class ChatMessage {
 
     @Id
@@ -25,6 +24,7 @@ public class ChatMessage {
     @ManyToOne
     @JoinColumn(name = "chat_session_id", nullable = false)
     private ChatSession chatSession;
+
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
@@ -61,4 +61,5 @@ public class ChatMessage {
     public int hashCode() {
         return Objects.hash(id, chatSession, sender, content, createdAt, updatedAt);
     }
+
 }

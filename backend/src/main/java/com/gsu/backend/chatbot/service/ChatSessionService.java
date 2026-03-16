@@ -1,8 +1,13 @@
 package com.gsu.backend.chatbot.service;
 
-import com.gsu.backend.chatbot.domain.CreateChatSessionRequest;
+
+
+
 import com.gsu.backend.chatbot.domain.entities.ChatSession;
 
+import java.util.List;
+
 public interface ChatSessionService {
-    ChatSession saveSession(CreateChatSessionRequest createChatSessionRequest);
+    List<ChatSession> getAllChatSessions();
+    ChatSession getChatSession(String sessionId);
 }
