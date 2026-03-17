@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Configuration;
 import java.util.List;
 
 @Configuration
-public class Config {
+public class ChatClientConfig {
     @Bean
     public ChatClient chatClient(ChatClient.Builder chatClient,
                                  VectorStore vectorStore,
