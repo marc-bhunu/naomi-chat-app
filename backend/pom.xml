@@ -107,6 +107,20 @@
 			<optional>true</optional>
 		</dependency>
 
+		<!-- Rate Limiting -->
+		<dependency>
+			<groupId>org.redisson</groupId>
+			<artifactId>redisson-spring-boot-starter</artifactId>
+			<version>3.17.0</version>
+		</dependency>
+
+		<!-- Bucket4J starter = Bucket4J + JCache -->
+		<dependency>
+			<groupId>com.giffing.bucket4j.spring.boot.starter</groupId>
+			<artifactId>bucket4j-spring-boot-starter</artifactId>
+			<version>0.5.2</version>
+		</dependency>
+
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>

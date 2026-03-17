@@ -36,7 +36,7 @@ Content-Type: application/json
 
 {
   "sender": "USER",
-  "content": "Do you offer any postgraduate studies "
+  "content": "Are you sure there are any post graduate programs at gsu ? "
 }
 
 ### Test Chat Session
