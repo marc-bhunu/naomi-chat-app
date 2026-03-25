@@ -19,7 +19,6 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import static com.gsu.backend.users.domain.enums.Role.*;
 
-
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
@@ -37,14 +36,14 @@ public class SecurityConfiguration {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(
                         request -> request
-                        .requestMatchers("api/v1/auth/authenticate",
-                                "api/v1/auth/register",
-                                "api/v1/auth/refresh-token",
-                                "api/v1/auth/verify",
-                                "api/v1/auth/forgot-password",
-                                "api/v1/auth/reset-password").permitAll()
-                        .requestMatchers("/api/v1/faqs/**").hasAnyRole(ADMIN.name())
-                        .anyRequest().authenticated()).
+                                .requestMatchers("/api/v1/auth/authenticate",
+                                        "/api/v1/auth/register",
+                                        "/api/v1/auth/refresh-token",
+                                        "/api/v1/auth/verify",
+                                        "/api/v1/auth/forgot-password",
+                                        "/api/v1/auth/reset-password").permitAll()
+                                .requestMatchers("/api/v1/faqs/**").hasAnyRole(ADMIN.name())
+                                .anyRequest().authenticated()).
                 sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
