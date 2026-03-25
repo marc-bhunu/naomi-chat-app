@@ -9,6 +9,8 @@ services:
       - "org.springframework.boot.service-connection=postgres"
     ports:
       - '5432:5432'
+    volumes:
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
   redis:
     image: redis:7.2-alpine
     container_name: redis
