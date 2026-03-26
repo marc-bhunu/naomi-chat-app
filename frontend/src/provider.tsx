@@ -1,3 +1,20 @@
+import type { NavigateOptions } from "react-router-dom";
+import { HeroUIProvider, ToastProvider } from "@heroui/react";
+import { useHref, useNavigate } from "react-router-dom";
+
+declare module "@react-types/shared" {
+  interface RouterConfig {
+    routerOptions: NavigateOptions;
+  }
+}
+
 export function Provider({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  const navigate = useNavigate();
+
+  return (
+      <HeroUIProvider navigate={navigate} useHref={useHref}>
+        <ToastProvider />
+        {children}
+      </HeroUIProvider>
+  );
 }
