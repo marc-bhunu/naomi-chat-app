@@ -1,130 +1,159 @@
-"use client";
-
-import { useState } from "react";
-import { Kbd, Link, TextField, InputGroup } from "@heroui/react";
+import {
+  Avatar,
+  Button,
+  Dropdown,
+  DropdownItem,
+  DropdownMenu,
+  DropdownTrigger,
+  Link,
+  Navbar as HeroUINavbar,
+  NavbarBrand,
+  NavbarContent,
+  NavbarItem,
+  NavbarMenu,
+  NavbarMenuItem,
+  NavbarMenuToggle,
+} from "@heroui/react";
+import { link as linkStyles } from "@heroui/theme";
 import clsx from "clsx";
+import { useNavigate } from "react-router-dom";
+
+import { CheckUserLoggedIn } from "./PrivateRoute";
 
 import { siteConfig } from "@/config/site";
 import { ThemeSwitch } from "@/components/theme-switch";
-import {
-  GithubIcon,
-  SearchIcon,
-} from "@/components/icons";
+import { useLogout } from "@/mutations/useAuthMutations";
+import { useAuthStore } from "@/store/useAuthStore";
 
 export const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { isAuthenticated } = CheckUserLoggedIn();
+  const navigation = useNavigate();
 
-  const searchInput = (
-    <TextField aria-label="Search" type="search">
-      <InputGroup>
-        <InputGroup.Prefix>
-          <SearchIcon className="text-base text-muted pointer-events-none flex-shrink-0" />
-        </InputGroup.Prefix>
-        <InputGroup.Input className="text-sm" placeholder="Search..." />
-        <InputGroup.Suffix>
-          <Kbd className="hidden lg:inline-flex">
-            <Kbd.Abbr keyValue="command" />
-            <Kbd.Content>K</Kbd.Content>
-          </Kbd>
-        </InputGroup.Suffix>
-      </InputGroup>
-    </TextField>
-  );
+  const logoutMutation = useLogout();
+  const handleLogout = () => {
+    logoutMutation.mutate();
+  };
 
   return (
-    <nav className="sticky top-0 z-40 w-full border-b border-separator bg-background/70 backdrop-blur-lg">
-      <header className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-6">
-        <div className="flex items-center gap-4">
-          <a className="flex items-center gap-1" href="/">
-            <p className="font-bold text-inherit">GSU Chat</p>
-          </a>
-          <ul className="hidden lg:flex gap-4 ml-2">
-            {siteConfig.navItems.map((item) => (
-              <li key={item.href}>
-                <a
-                  className={clsx(
-                    "text-foreground hover:text-accent transition-colors",
-                    "data-[active=true]:text-accent data-[active=true]:font-medium",
-                  )}
-                  href={item.href}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="hidden sm:flex items-center gap-2">
-          <ThemeSwitch />
-        </div>
-
-        <div className="flex sm:hidden items-center gap-2">
-          <Link
-            aria-label="Github"
-            href={siteConfig.links.github}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <GithubIcon className="text-muted" />
-          </Link>
-          <ThemeSwitch />
-          <button
-            aria-expanded={isMenuOpen}
-            aria-label="Toggle menu"
-            className="p-2"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+      <HeroUINavbar maxWidth="xl" position="sticky">
+        <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
+          <NavbarBrand className="gap-3 max-w-fit">
+            <Link
+                className="flex justify-start items-center gap-1"
+                color="foreground"
+                href="/"
             >
-              {isMenuOpen ? (
-                <path
-                  d="M6 18L18 6M6 6l12 12"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                />
-              ) : (
-                <path
-                  d="M4 6h16M4 12h16M4 18h16"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                />
-              )}
-            </svg>
-          </button>
-        </div>
-      </header>
+              <p className="font-bold text-inherit">GSU Chat</p>
+            </Link>
+          </NavbarBrand>
+        </NavbarContent>
 
-      {isMenuOpen && (
-        <div className="border-t border-separator sm:hidden">
-          <div className="p-4">{searchInput}</div>
-          <ul className="flex flex-col gap-2 px-4 pb-4">
-            {siteConfig.navMenuItems.map((item, index) => (
-              <li key={`${item.label}-${index}`}>
-                <Link
-                  className={clsx(
-                    "block py-2 text-lg no-underline",
-                    index === 2
-                      ? "text-accent"
-                      : index === siteConfig.navMenuItems.length - 1
-                        ? "text-danger"
-                        : "text-foreground",
-                  )}
-                  href="#"
-                >
-                  {item.label}
-                </Link>
-              </li>
+        <NavbarContent className="hidden sm:flex gap-4" justify="center">
+          <div className="hidden md:flex lg:flex gap-4 justify-start ml-2">
+            {siteConfig.navItems.map((item) => (
+                <NavbarItem key={item.href}>
+                  <Link
+                      className={clsx(
+                          linkStyles({ color: "foreground" }),
+                          "data-[active=true]:text-primary data-[active=true]:font-medium",
+                      )}
+                      color="foreground"
+                      href={item.href}
+                  >
+                    {item.label}
+                  </Link>
+                </NavbarItem>
             ))}
-          </ul>
-        </div>
-      )}
-    </nav>
+          </div>
+        </NavbarContent>
+
+        <NavbarContent
+            className="hidden sm:flex basis-1/5 sm:basis-full"
+            justify="end"
+        >
+          <NavbarItem className="hidden sm:flex gap-2">
+            <ThemeSwitch />
+            <Dropdown placement="bottom-end">
+              <DropdownTrigger>
+                <Avatar
+                    isBordered
+                    as="button"
+                    className="transition-transform"
+                    color="secondary"
+                    name="Jason Hughes"
+                    size="sm"
+                    src="https://i.pravatar.cc/150?u=a042581f4e29026704d"
+                />
+              </DropdownTrigger>
+              <DropdownMenu aria-label="Profile Actions" variant="flat">
+                {isAuthenticated ? (
+                    <DropdownItem key="profile" className="h-14 gap-2">
+                      <p className="font-semibold">Signed in as</p>
+                      <p className="font-semibold">
+                        {useAuthStore.getState().user?.email}
+                      </p>
+                    </DropdownItem>
+                ) : null}
+                {!isAuthenticated ? (
+                    <DropdownItem
+                        key="sign-in"
+                        as={Button}
+                        color="primary"
+                        onClick={() => navigation("/login")}
+                    >
+                      Sign In
+                    </DropdownItem>
+                ) : null}
+                {isAuthenticated && useAuthStore.getState().user?.enabled ? (
+                    <DropdownItem
+                        key="manage-account"
+                        as={Link}
+                        onClick={() => navigation("/manage-account")}
+                    >
+                      Manage Account
+                    </DropdownItem>
+                ) : null}
+                {isAuthenticated ? (
+                    <DropdownItem
+                        key="logout"
+                        as={Button}
+                        color="danger"
+                        onClick={handleLogout}
+                    >
+                      Log Out
+                    </DropdownItem>
+                ) : null}
+              </DropdownMenu>
+            </Dropdown>
+          </NavbarItem>
+        </NavbarContent>
+
+        <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
+          <ThemeSwitch />
+          <NavbarMenuToggle />
+        </NavbarContent>
+
+        <NavbarMenu>
+          <div className="mx-4 mt-2 flex flex-col gap-2">
+            {siteConfig.navMenuItems.map((item, index) => (
+                <NavbarMenuItem key={`${item}-${index}`}>
+                  <Link
+                      color={
+                        index === 2
+                            ? "primary"
+                            : index === siteConfig.navMenuItems.length - 1
+                                ? "danger"
+                                : "foreground"
+                      }
+                      href=""
+                      size="lg"
+                  >
+                    {item.label}
+                  </Link>
+                </NavbarMenuItem>
+            ))}
+          </div>
+        </NavbarMenu>
+      </HeroUINavbar>
   );
 };
