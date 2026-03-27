@@ -140,17 +140,6 @@ export const LoginPage = () => {
           Don't have an account? Register
         </Link>
         <div className="text-sm text-gray-500 mt-2">
-          By logging in, you agree to our
-          <Link className="text-blue-500" to="/terms">
-            Terms of Service
-          </Link>{" "}
-          and{" "}
-          <Link className="text-blue-500" to="/privacy">
-            Privacy Policy
-          </Link>
-          .
-        </div>
-        <div className="text-sm text-gray-500 mt-2">
           <Link className="text-blue-500" to="/forgot-password">
             Forgot Password?
           </Link>

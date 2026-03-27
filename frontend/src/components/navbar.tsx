@@ -17,7 +17,6 @@ import { useNavigate } from "react-router-dom";
 import { CheckUserLoggedIn } from "./PrivateRoute";
 
 import { siteConfig } from "@/config/site";
-// import { ThemeSwitch } from "@/components/theme-switch";
 import { useLogout } from "@/mutations/useAuthMutations";
 import { useAuthStore } from "@/store/useAuthStore";
 
@@ -106,12 +105,10 @@ export const Navbar = ({
                   </Button>
                 </>
             )}
-            {/*<ThemeSwitch />*/}
           </NavbarItem>
         </NavbarContent>
 
         <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
-          {/*<ThemeSwitch />*/}
           <NavbarMenuToggle />
         </NavbarContent>
 
