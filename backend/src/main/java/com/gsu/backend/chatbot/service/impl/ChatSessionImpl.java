@@ -20,7 +20,7 @@ public class ChatSessionImpl implements ChatSessionService {
 
     @Override
     public List<ChatSession> getAllChatSessions() {
-        return chatSessionRepository.findAll();
+        return chatSessionRepository.findAllByOrderByUpdatedAtDesc();
     }
 
     @Override

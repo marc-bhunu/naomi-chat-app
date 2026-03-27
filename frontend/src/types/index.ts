@@ -133,6 +133,20 @@ export interface  FaqPageResponse {
   totalPages: number;
 }
 
+export type SenderType = "USER" | "BOT";
+
+export interface ChatMessageResponse {
+  sender: SenderType;
+  content: string;
+}
+
+export interface ChatSessionResponse {
+  sessionId: string;
+  createdAt: string;
+  updatedAt: string;
+  messages: ChatMessageResponse[];
+}
+
 
 
 

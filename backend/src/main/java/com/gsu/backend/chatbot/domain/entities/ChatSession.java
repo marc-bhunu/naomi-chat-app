@@ -35,6 +35,7 @@ public class ChatSession {
 
     //    @ToString.Exclude
     @OneToMany(mappedBy = "chatSession", cascade = CascadeType.ALL)
+    @OrderBy("createdAt ASC")
     private List<ChatMessage> messages;
 
     @PrePersist

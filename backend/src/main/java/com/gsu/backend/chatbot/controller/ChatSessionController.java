@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 
 @Slf4j
 @RestController
@@ -23,6 +25,15 @@ public class ChatSessionController {
 
     private final ChatSessionService chatSessionService;
     private final ChatSessionMapper chatSessionMapper;
+
+    @GetMapping
+    public ResponseEntity<List<ChatSessionResponse>> getAllSessions() {
+        List<ChatSessionResponse> sessions = chatSessionService.getAllChatSessions()
+                .stream()
+                .map(chatSessionMapper::toChatSessionResponse)
+                .toList();
+        return new ResponseEntity<>(sessions, HttpStatus.OK);
+    }
 
     @GetMapping("/{sessionId}")
     public ResponseEntity<ChatSessionResponse> getSession(@PathVariable String sessionId) {
