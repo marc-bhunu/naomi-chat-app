@@ -14,6 +14,7 @@ import {
   NavbarMenuItem,
   NavbarMenuToggle,
 } from "@heroui/react";
+import type { NavbarProps as HeroNavbarProps } from "@heroui/react";
 import { link as linkStyles } from "@heroui/theme";
 import clsx from "clsx";
 import { useNavigate } from "react-router-dom";
@@ -25,7 +26,15 @@ import { ThemeSwitch } from "@/components/theme-switch";
 import { useLogout } from "@/mutations/useAuthMutations";
 import { useAuthStore } from "@/store/useAuthStore";
 
-export const Navbar = () => {
+type AppNavbarProps = {
+  maxWidth?: HeroNavbarProps["maxWidth"];
+  wrapperClassName?: string;
+};
+
+export const Navbar = ({
+  maxWidth = "xl",
+  wrapperClassName,
+}: AppNavbarProps) => {
   const { isAuthenticated } = CheckUserLoggedIn();
   const navigation = useNavigate();
 
@@ -35,7 +44,13 @@ export const Navbar = () => {
   };
 
   return (
-      <HeroUINavbar maxWidth="xl" position="sticky">
+      <HeroUINavbar
+        classNames={{
+          wrapper: wrapperClassName,
+        }}
+        maxWidth={maxWidth}
+        position="sticky"
+      >
         <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
           <NavbarBrand className="gap-3 max-w-fit">
             <Link

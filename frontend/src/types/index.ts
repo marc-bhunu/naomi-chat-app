@@ -3,6 +3,15 @@ export type IconSvgProps = SVGProps<SVGSVGElement> & {
   size?: number;
 };
 
+export type Category =
+    | "ADMISSIONS"
+    | "PROGRAMMES"
+    | "FEES"
+    | "ACADEMIC_CALENDAR"
+    | "LIBRARY_SERVICES"
+    | "ICT_SUPPORT"
+    | "GENERAL_ENQUIRES";
+
 export type UserLoginProps = {
   email: string;
   password: string;
@@ -97,6 +106,33 @@ export type UserDecodedState = {
 export type RefreshTokenResponse = {
   token: string;
 };
+
+
+export interface CreateKnowledgeBaseQuestionRequest {
+  category: Category;
+  keywords: string;
+  question: string;
+  response: string;
+}
+
+export interface KnowledgeBaseQuestionResponse {
+  id: string;
+  category: Category;
+  keywords: string;
+  question: string;
+  response: string;
+}
+
+export interface  FaqPageResponse {
+  content: KnowledgeBaseQuestionResponse[];
+  first: boolean;
+  last: boolean;
+  number: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+}
+
 
 
 
