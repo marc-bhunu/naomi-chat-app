@@ -49,7 +49,7 @@ export const useLogout = () =>
       },
       onSuccess: () => {
         useAuthStore.getState().clearAuth();
-        window.location.href = "/login";
+        window.location.href = "/";
       },
     });
 

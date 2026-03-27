@@ -1,7 +1,7 @@
 import DefaultLayout from "@/layouts/default";
 import { UserRegisterProps, ErrorResponseType } from "@/types"
 import { useRef, useState } from "react";
-import { Input, Button, Form, Select, SelectItem } from "@heroui/react";
+import { Input, Button, Form } from "@heroui/react";
 import { Link, useNavigate } from "react-router-dom";
 import { EyeSlashFilledIcon } from "@/icons/EyeSlashFilledIcon";
 import { EyeFilledIcon } from "@/icons/EyeFilledIcon";
@@ -31,10 +31,10 @@ export function RegisterPage() {
     role: "ADMIN",
   });
 
-  const animals = [
-    { key: "PROPERTY_LISTER", label: "I want to list a room" },
-    { key: "PROPERTY_FINDER", label: "I want to find a room" }
-  ];
+  // const animals = [
+  //   { key: "ADMIN", label: "I want to list a room" },
+  //   { key: "PROPERTY_FINDER", label: "I want to find a room" }
+  // ];
 
 
   const handleFormSubmit = (event: React.FormEvent) => {
@@ -43,7 +43,7 @@ export function RegisterPage() {
     const firstName = firstNameRef.current?.value ?? "";
     const lastName = lastNameRef.current?.value ?? "";
     const email = emailRef.current?.value ?? "";
-    const role = (roleRef.current?.value ?? "PROPERTY_FINDER") as UserRegisterProps["role"];
+    const role = (roleRef.current?.value ?? "ADMIN") as UserRegisterProps["role"];
     formRef.current = { firstName, lastName, email, password, role };
     registrationMutation.mutate(formRef.current, {
       onError: (error: any) => {
@@ -68,7 +68,7 @@ export function RegisterPage() {
         onSubmit={handleFormSubmit}
         className="w-80 px-4 sm:px-0 mx-auto flex-col pt-20 flex-grow flex items-center justify-center"
       >
-        <div className="text-lg font-bold mb-4">Welcome to Rumza, Register</div>
+        <div className="text-lg font-bold mb-4">Register</div>
 
         <div className="flex flex-col gap-5 w-full">
           <div className="w-full">
@@ -189,37 +189,11 @@ export function RegisterPage() {
               }}
             />
           </div>
-
-
-          <div className="w-full">
-            <Select
-              isRequired
-              validate={(value) => {
-                if (!value) {
-                  return "Please select a role.";
-                }
-                return null;
-              }}
-              ref={roleRef}
-              size="md"
-              className="w-full"
-              label="What are you here for ?"
-              placeholder="Would you like to list or find a room ?"
-            >
-              {animals.map((animal) => (
-
-                <SelectItem key={animal.key}>{animal.label}</SelectItem>
-              ))}
-            </Select>
-          </div>
         </div>
 
         <div className="w-full mt-5 space-y-3">
           {submit}
           <Link to="/login" className="text-sm text-blue-500 block text-center">Already have an account? Login</Link>
-          <div className="text-sm text-gray-500 text-center">
-            By registering, you agree to our <Link to="/terms" className="text-blue-500">Terms of Service</Link> and <Link to="/privacy" className="text-blue-500">Privacy Policy</Link>.
-          </div>
         </div>
       </Form>
     </DefaultLayout>

@@ -9,8 +9,6 @@ services:
       - "org.springframework.boot.service-connection=postgres"
     ports:
       - '5432:5432'
-    volumes:
-      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
   redis:
     image: redis:7.2-alpine
     container_name: redis
@@ -20,7 +18,17 @@ services:
     command: redis-server --appendonly yes
     volumes:
       - redis-data:/data
-
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: mailhog
+    ports:
+      # Exposes SMTP port for applications to send emails
+      - "1025:1025"
+      # Exposes Web UI port for viewing caught emails
+      - "8025:8025"
+    # Optional: Disables chatty logs in the console
+    logging:
+      driver: 'none'
 volumes:
   redis-data:
     driver: local

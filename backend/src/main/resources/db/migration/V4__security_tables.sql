@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS _user(
 
 
 CREATE TABLE IF NOT EXISTS refresh_tokens(
-   id uuid PRIMARY KEY DEFAULT uuid_generate_v4(),
+   refresh_token_id uuid PRIMARY KEY DEFAULT uuid_generate_v4(),
    user_id uuid NOT NULL,
    token text NOT NULL,
    expiry_date timestamp(6) NOT NULL,
