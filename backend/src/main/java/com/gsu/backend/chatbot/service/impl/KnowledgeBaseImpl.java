@@ -6,6 +6,7 @@ import com.gsu.backend.chatbot.domain.CreateKnowledgeBaseQuestionRequest;
 import com.gsu.backend.chatbot.domain.entities.KnowledgeBase;
 import com.gsu.backend.chatbot.exception.KnowledgeBaseQuestionNotFoundException;
 import com.gsu.backend.chatbot.repository.KnowledgeBaseRepository;
+import com.gsu.backend.chatbot.service.KnowledgeBaseVectorStoreService;
 import com.gsu.backend.chatbot.service.KnowledgeBaseService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +25,7 @@ import java.util.UUID;
 public class KnowledgeBaseImpl implements KnowledgeBaseService {
 
     private final KnowledgeBaseRepository knowledgeBaseRepository;
+    private final KnowledgeBaseVectorStoreService knowledgeBaseVectorStoreService;
 
     @Override
     public Page<KnowledgeBase> findAllQuestions(int pageNo, int pageSize) {
@@ -32,6 +34,7 @@ public class KnowledgeBaseImpl implements KnowledgeBaseService {
         return knowledgeBaseRepository.findAll(pageable);
     }
 
+    @Transactional
     @Override
     public KnowledgeBase saveQuestion(CreateKnowledgeBaseQuestionRequest knowledgeBase) {
         log.info("Saving knowledge base question: {}", knowledgeBase);
@@ -41,7 +44,9 @@ public class KnowledgeBaseImpl implements KnowledgeBaseService {
                 .response(knowledgeBase.getResponse())
                 .keywords(knowledgeBase.getKeywords())
                 .build();
-        return knowledgeBaseRepository.save(request);
+        KnowledgeBase savedQuestion = knowledgeBaseRepository.save(request);
+        knowledgeBaseVectorStoreService.upsert(savedQuestion);
+        return savedQuestion;
     }
 
     @Transactional
@@ -56,14 +61,18 @@ public class KnowledgeBaseImpl implements KnowledgeBaseService {
         existing.setCategory(request.getCategory());
         existing.setResponse(request.getResponse());
         existing.setKeywords(request.getKeywords());
-        return knowledgeBaseRepository.save(existing);
+        KnowledgeBase updatedQuestion = knowledgeBaseRepository.save(existing);
+        knowledgeBaseVectorStoreService.upsert(updatedQuestion);
+        return updatedQuestion;
     }
 
+    @Transactional
     @Override
     public void deleteQuestion(UUID questionId) {
         log.info("Deleting knowledge base question with id: {}", questionId);
         knowledgeBaseRepository.findById(questionId).orElseThrow(() ->
                 new KnowledgeBaseQuestionNotFoundException("id", "Question you are attempting to delete has not been found found"));
         knowledgeBaseRepository.deleteById(questionId);
+        knowledgeBaseVectorStoreService.delete(questionId);
     }
 }
