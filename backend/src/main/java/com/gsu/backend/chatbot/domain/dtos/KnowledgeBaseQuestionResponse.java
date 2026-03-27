@@ -7,11 +7,14 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.UUID;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
 public class KnowledgeBaseQuestionResponse {
+    private UUID id;
     private Category category;
     private String question;
     private String response;

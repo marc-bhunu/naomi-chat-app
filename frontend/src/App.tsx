@@ -6,6 +6,7 @@ import IndexPage from "@/pages/index";
 import { RegisterPage } from "@/pages/register";
 import { VerifyEmailPage } from "@/pages/verify";
 import { ForgotPasswordPage } from "@/pages/forgotpassword";
+import {DashboardPage} from "@/pages/dashboard.tsx";
 
 function App() {
     return (
@@ -17,6 +18,8 @@ function App() {
             <Route element={<ResetPasswordPage />} path="/reset-password/:token" />
             <Route element={<PrivateRoute />}>
                 <Route element={<VerifyEmailPage />} path="/verify" />
+            </Route><Route element={<PrivateRoute />}>
+                <Route element={<DashboardPage />} path="/dashboard" />
             </Route>
 
             <Route element={<div>404 Not Found</div>} path="*" />
