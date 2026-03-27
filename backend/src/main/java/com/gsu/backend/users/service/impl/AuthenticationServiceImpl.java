@@ -108,6 +108,8 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         sendVerificationEmail(user);
 
         var userDetails = LoginUserResponseDto.builder()
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
                 .email(user.getEmail())
                 .build();
         return AuthenticationResponse.builder()
@@ -162,6 +164,8 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         refreshTokenRepository.save(refreshToken);
 
         var userDetails = LoginUserResponseDto.builder()
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
                 .email(user.getEmail())
                 .role(user.getRole())
                 .enabled(user.isEnabled())
@@ -257,6 +261,8 @@ public class AuthenticationServiceImpl implements AuthenticationService {
             );
 
             var userDto= LoginUserResponseDto.builder()
+                    .firstName(user.getFirstName())
+                    .lastName(user.getLastName())
                     .email(user.getEmail())
                     .role(user.getRole())
                     .enabled(user.isEnabled())
