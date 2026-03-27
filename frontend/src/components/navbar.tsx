@@ -87,7 +87,7 @@ export const Navbar = ({
             justify="end"
         >
           <NavbarItem className="hidden sm:flex gap-2">
-            <ThemeSwitch />
+
             <Dropdown placement="bottom-end">
               <DropdownTrigger>
                 <Avatar
@@ -140,6 +140,7 @@ export const Navbar = ({
                 ) : null}
               </DropdownMenu>
             </Dropdown>
+            <ThemeSwitch />
           </NavbarItem>
         </NavbarContent>
 
