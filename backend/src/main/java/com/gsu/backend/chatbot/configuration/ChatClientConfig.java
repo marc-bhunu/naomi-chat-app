@@ -1,44 +1,13 @@
 package com.gsu.backend.chatbot.configuration;
 
-
-import com.gsu.backend.chatbot.domain.entities.KnowledgeBase;
-import com.gsu.backend.chatbot.repository.KnowledgeBaseRepository;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.document.Document;
-import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import java.util.List;
 
 @Configuration
 public class ChatClientConfig {
     @Bean
-    public ChatClient chatClient(ChatClient.Builder chatClient,
-                                 VectorStore vectorStore,
-                                 KnowledgeBaseRepository knowledgeBaseRepository) {
-        if (false)
-            knowledgeBaseRepository.findAll().forEach(
-                    question -> {
-                        var knowledgeBase  = KnowledgeBase.builder()
-                                .id(question.getId())
-                                .category(question.getCategory())
-                                .question(question.getQuestion())
-                                .keywords(question.getKeywords())
-                                .response(question.getResponse())
-                                .createdAt(question.getCreatedAt())
-                                .updatedAt(question.getUpdatedAt())
-                                .toString();
-                        var document = new Document(
-                                knowledgeBase
-                        );
-                        System.out.println(document);
-                        vectorStore.add(List.of(document));
-                    }
-            );
-
-
-
+    public ChatClient chatClient(ChatClient.Builder chatClient) {
         return chatClient
                 .defaultSystem("""
                         You are GSU SmartAssist, the official AI assistant for Gwanda State University (GSU).
