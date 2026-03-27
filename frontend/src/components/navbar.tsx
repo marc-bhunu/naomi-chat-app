@@ -1,10 +1,5 @@
 import {
-  Avatar,
   Button,
-  Dropdown,
-  DropdownItem,
-  DropdownMenu,
-  DropdownTrigger,
   Link,
   Navbar as HeroUINavbar,
   NavbarBrand,
@@ -22,7 +17,7 @@ import { useNavigate } from "react-router-dom";
 import { CheckUserLoggedIn } from "./PrivateRoute";
 
 import { siteConfig } from "@/config/site";
-import { ThemeSwitch } from "@/components/theme-switch";
+// import { ThemeSwitch } from "@/components/theme-switch";
 import { useLogout } from "@/mutations/useAuthMutations";
 import { useAuthStore } from "@/store/useAuthStore";
 
@@ -36,12 +31,17 @@ export const Navbar = ({
   wrapperClassName,
 }: AppNavbarProps) => {
   const { isAuthenticated } = CheckUserLoggedIn();
+  const user = useAuthStore((state) => state.user);
   const navigation = useNavigate();
 
   const logoutMutation = useLogout();
   const handleLogout = () => {
     logoutMutation.mutate();
   };
+  const displayName =
+    [user?.firstName, user?.lastName].filter(Boolean).join(" ").trim() ||
+    user?.email ||
+    "Signed In";
 
   return (
       <HeroUINavbar
@@ -86,66 +86,32 @@ export const Navbar = ({
             className="hidden sm:flex basis-1/5 sm:basis-full"
             justify="end"
         >
-          <NavbarItem className="hidden sm:flex gap-2">
-
-            <Dropdown placement="bottom-end">
-              <DropdownTrigger>
-                <Avatar
-                    isBordered
-                    as="button"
-                    className="transition-transform"
-                    color="secondary"
-                    name="Jason Hughes"
-                    size="sm"
-                    src="https://i.pravatar.cc/150?u=a042581f4e29026704d"
-                />
-              </DropdownTrigger>
-              <DropdownMenu aria-label="Profile Actions" variant="flat">
-                {isAuthenticated ? (
-                    <DropdownItem key="profile" className="h-14 gap-2">
-                      <p className="font-semibold">Signed in as</p>
-                      <p className="font-semibold">
-                        {useAuthStore.getState().user?.email}
-                      </p>
-                    </DropdownItem>
-                ) : null}
-                {!isAuthenticated ? (
-                    <DropdownItem
-                        key="sign-in"
-                        as={Button}
-                        color="primary"
-                        onClick={() => navigation("/login")}
-                    >
-                      Sign In
-                    </DropdownItem>
-                ) : null}
-                {isAuthenticated && useAuthStore.getState().user?.enabled ? (
-                    <DropdownItem
-                        key="manage-account"
-                        as={Link}
-                        onClick={() => navigation("/manage-account")}
-                    >
-                      Manage Account
-                    </DropdownItem>
-                ) : null}
-                {isAuthenticated ? (
-                    <DropdownItem
-                        key="logout"
-                        as={Button}
-                        color="danger"
-                        onClick={handleLogout}
-                    >
-                      Log Out
-                    </DropdownItem>
-                ) : null}
-              </DropdownMenu>
-            </Dropdown>
-            <ThemeSwitch />
+          <NavbarItem className="hidden sm:flex items-center gap-3">
+            {!isAuthenticated ? (
+                <Button color="primary" onPress={() => navigation("/login")}>
+                  Login
+                </Button>
+            ) : (
+                <>
+                  <div className="text-right">
+                    <p className="text-sm font-semibold text-foreground">{displayName}</p>
+                  </div>
+                  <Button
+                      color="danger"
+                      isLoading={logoutMutation.isPending}
+                      variant="flat"
+                      onPress={handleLogout}
+                  >
+                    Logout
+                  </Button>
+                </>
+            )}
+            {/*<ThemeSwitch />*/}
           </NavbarItem>
         </NavbarContent>
 
         <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
-          <ThemeSwitch />
+          {/*<ThemeSwitch />*/}
           <NavbarMenuToggle />
         </NavbarContent>
 
@@ -168,6 +134,35 @@ export const Navbar = ({
                   </Link>
                 </NavbarMenuItem>
             ))}
+            <NavbarMenuItem>
+              {!isAuthenticated ? (
+                  <Button
+                      className="w-full"
+                      color="primary"
+                      onPress={() => navigation("/login")}
+                  >
+                    Login
+                  </Button>
+              ) : (
+                  <div className="flex flex-col gap-3 pt-2">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.18em] text-default-500">
+                        Signed In
+                      </p>
+                      <p className="text-sm font-semibold text-foreground">{displayName}</p>
+                    </div>
+                    <Button
+                        className="w-full"
+                        color="danger"
+                        isLoading={logoutMutation.isPending}
+                        variant="flat"
+                        onPress={handleLogout}
+                    >
+                      Logout
+                    </Button>
+                  </div>
+              )}
+            </NavbarMenuItem>
           </div>
         </NavbarMenu>
       </HeroUINavbar>

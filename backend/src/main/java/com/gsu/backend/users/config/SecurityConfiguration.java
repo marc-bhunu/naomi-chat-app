@@ -41,7 +41,8 @@ public class SecurityConfiguration {
                                         "/api/v1/auth/refresh-token",
                                         "/api/v1/auth/verify",
                                         "/api/v1/auth/forgot-password",
-                                        "/api/v1/auth/reset-password").permitAll()
+                                        "/api/v1/auth/reset-password",
+                                        "/api/v1/chat/**").permitAll()
                                 .requestMatchers("/api/v1/faqs/**").hasAnyRole(ADMIN.name())
                                 .anyRequest().authenticated()).
                 sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

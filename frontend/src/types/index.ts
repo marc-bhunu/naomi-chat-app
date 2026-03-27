@@ -30,6 +30,8 @@ export type VerifyEmailProps = {
 };
 
 interface User {
+  firstName?: string;
+  lastName?: string;
   email: string;
   role: string;
   enabled: boolean;
@@ -136,6 +138,11 @@ export interface  FaqPageResponse {
 export type SenderType = "USER" | "BOT";
 
 export interface ChatMessageResponse {
+  sender: SenderType;
+  content: string;
+}
+
+export interface CreateChatMessageRequest {
   sender: SenderType;
   content: string;
 }

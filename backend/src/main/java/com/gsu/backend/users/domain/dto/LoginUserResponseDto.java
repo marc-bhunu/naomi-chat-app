@@ -12,6 +12,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 @Builder
 public class LoginUserResponseDto {
+    private String firstName;
+    private String lastName;
     private String email;
     private boolean enabled;
     private Role role;
