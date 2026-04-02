@@ -22,11 +22,8 @@ services:
     image: mailhog/mailhog:latest
     container_name: mailhog
     ports:
-      # Exposes SMTP port for applications to send emails
       - "1025:1025"
-      # Exposes Web UI port for viewing caught emails
       - "8025:8025"
-    # Optional: Disables chatty logs in the console
     logging:
       driver: 'none'
 volumes:

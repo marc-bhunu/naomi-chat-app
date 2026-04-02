@@ -1,9 +1,10 @@
 import axios from "axios";
 
+import { API_BASE_URL, REFRESH_TOKEN_URL } from "@/config/api";
 import { useAuthStore } from "@/store/useAuthStore";
 
 const baseAxios = axios.create({
-  baseURL: "http://localhost:8080/api/v1",
+  baseURL: API_BASE_URL,
   withCredentials: true,
   timeout: 30000,
 });
@@ -37,7 +38,7 @@ baseAxios.interceptors.response.use(
       while (retryCount < maxRetries) {
         try {
           const res = await axios.post(
-            "http://localhost:8080/api/v1/auth/refresh-token",
+            REFRESH_TOKEN_URL,
             {},
             { withCredentials: true },
           );
