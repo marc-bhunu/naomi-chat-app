@@ -20,88 +20,46 @@ Flow: User -> Frontend -> Backend API -> LLM Adapter -> LLM -> Backend -> Fronte
 - Auth: JWT
 - LLMs: Google Gimini 2.5 flash with API token from Google AI Studio.
 
-## Setup instructions
+## Simple Docker setup
+This project can now be started from the repository root with Docker only.
+
 1. Clone repo:
-    - git clone <https://github.com/marc-bhunu/gsu-chatbot-assessment.git>
-    - cd gsu-chatbot-assessment
-2. Local env:
-    - Copy env: cp .env.example .env
-    - Fill values: DATABASE_URL, JWT_SECRET, LLM_API_KEY, REDIS_URL
-3. Install & run (monorepo example):
-    - Backend:
-      - cd backend
-      - npm ci
-      - npm run dev
-    - Frontend:
-      - cd frontend
-      - npm ci
-      - npm start
-4. Docker:
-    - docker-compose up --build
+   - `git clone https://github.com/marc-bhunu/gsu-chatbot-assessment.git`
+   - `cd gsu-chatbot-assessment`
+2. Create a root `.env` file from the example:
+   - `rename .env.example to .env and replace your_google_gemini_api_key_here with the actual api key from gemini`
+   - Set `GEMINI_API_KEY` to your Google Gemini API key. From Google AI Studio dashboard. Click Generate API Key on the bottom left, and create a new project from the modal prompt and then generate the key.
+   - If you already have a `backend/.env`, Docker Compose will also read that automatically.
+3. Start everything:
+   - `docker compose up --build`
+
+That single command starts:
+- Frontend on `http://localhost:5173`
+- Mailhog on `http://localhost:8026`
+- Backend, PostgreSQL with pgvector, Redis, and SMTP are connected internally through Docker Compose
+
+If you only want to stop the stack later:
+- `docker compose down`
+
+## Local development without Docker
+- Backend: run the Spring Boot app from the `backend` folder.
+- Frontend: run `npm ci` and `npm run dev` from the `frontend` folder.
+- The frontend dev server proxies `/api` requests to `http://localhost:8080`, so local dev still works without changing code.
 
 ## Database setup
-- Using PostgreSQL:
-  - Create DB: psql -c "CREATE DATABASE gsu_chatbot;"
-  - Set DATABASE_URL in .env (postgres://user:pass@host:5432/gsu_chatbot)
-  - Run migrations: npm run migrate (backend)
-- Seed sample data (if provided): npm run seed
-- Optional vectors:
-  - Populate embeddings and index into vector DB after initial import.
+- Docker Compose creates PostgreSQL and Redis automatically.
+- Flyway migrations run when the backend starts.
+- Mail is routed to Mailhog for local testing at `http://localhost:8026`.
+- Chat and vector-based features require a valid `GEMINI_API_KEY`.
 
 ## API documentation
-Base URL: /api
-
-- POST /api/auth/register
-  - Body: { "email":"user@example.com", "password":"..." }
-  - Response: { "id","email","token" }
-
-- POST /api/auth/login
-  - Body: { "email","password" }
-  - Response: { "token" }
-
-- GET /api/conversations
-  - Auth: Bearer token
-  - Response: [{ "id","title","updatedAt" }]
-
-- POST /api/conversations
-  - Body: { "title" }
-  - Response: { "id","title" }
-
-- POST /api/messages
-  - Body: { "conversationId","message" }
-  - Response: { "id","message","reply","meta:{ model, latency } }
-
-- GET /api/messages/:id
-  - Response: { "id","conversationId","message","reply","createdAt" }
-
-- Admin /webhook endpoints: for async job callbacks, rate-limit and auth required.
-
-Example request (send message):
-POST /api/messages
-Body:
-{
-  "conversationId": "abc123",
-  "message": "Hello, how are you?"
-}
-Response:
-{
-  "id":"msg_1",
-  "reply":"Hello! I'm a chatbot. How can I help?",
-  "meta":{"model":"gpt-4","latencyMs":430}
-}
+Detailed endpoint documentation is available in [docs/api-documentation.md](D:/code/gsu-chatbot-assessment/docs/api-documentation.md).
 
 ## Challenges faced
 - Managing conversation context and token limits.  
-- Latency when calling external LLMs.  
-- Ensuring privacy and secure key management.  
+- Latency when calling external LLMs.
 - Cost control for API usage.  
-- Scaling real-time user interactions.
 
 ## Future improvements
-- Streaming responses and incremental UI updates.  
-- Vector DB integration for retrieval-augmented generation.  
+- Multiple language integration  
 - Fine-tuned/small self-hosted models for lower cost.  
-- Conversation summarization & long-term memory.  
-- Role-based access, analytics dashboard, automated tests and CI/CD.
-
-Contributing: open PRs, follow lint/tests, run migrations before DB changes.

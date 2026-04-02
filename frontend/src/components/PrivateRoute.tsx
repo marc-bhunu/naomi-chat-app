@@ -2,6 +2,7 @@ import { Navigate, Outlet } from "react-router-dom";
 import { FC, PropsWithChildren, useEffect, useState } from "react";
 import { Spinner } from "@heroui/react";
 import { useAuthStore } from "@/store/useAuthStore";
+import { REFRESH_TOKEN_URL } from "@/config/api";
 import axios from "axios";
 
 export const CheckUserLoggedIn = () => {
@@ -15,7 +16,7 @@ export const CheckUserLoggedIn = () => {
       if (!accessToken) {
         try {
           const res = await axios.post(
-            "http://localhost:8080/api/v1/auth/refresh-token",
+            REFRESH_TOKEN_URL,
             {},
             { withCredentials: true },
           );
@@ -45,8 +46,9 @@ export const CheckUserLoggedIn = () => {
 const PrivateRoute: FC<PropsWithChildren> = () => {
   const { isAuthenticated, isLoading } = CheckUserLoggedIn();
 
-  if (isLoading) return
-  <Spinner />;
+  if (isLoading) {
+    return <Spinner />;
+  }
 
   return isAuthenticated ? <Outlet /> : <Navigate replace to="/login" />;
 };
