@@ -8,7 +8,9 @@ A modular chatbot application enabling conversational interactions via a React U
 - Backend: REST API (SpringBoot) handling auth, conversations, message routing, and LLM integration.  
 - LLM layer: SpringAI to handle interation with Google Gimini 2.5 Flash and Google Gemini Embedding 001 .  
 - Persistence: Relational DB (PG Vector) for users, knowledge base management, session loging, vector DB for semantic search.  
+- Database migrations: Flyway manages schema creation and versioned updates for the relational database.
 - Basic Infra: Docker, Redis, Mailhog.
+- API protection: Redis-backed rate limiting is applied to chat endpoints to prevent abuse and help control LLM usage costs.
 
 Flow: User -> Frontend -> Backend API -> LLM Adapter -> LLM -> Backend -> Frontend
 
