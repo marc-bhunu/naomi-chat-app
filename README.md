@@ -1,4 +1,4 @@
-# GSU Chatbot Assessment
+# Naomi-Chat-App
 
 ## Overview of solution
 A modular chatbot application enabling conversational interactions via a React UI  and a  Springboot REST API. Handles session loging, knowledge base management and uses a Retrieval Augmented Generation (RAG) based architecture to give context to an LLM (gemini-2.5-flash-lite) for responses.
@@ -26,8 +26,8 @@ Flow: User -> Frontend -> Backend API -> LLM Adapter -> LLM -> Backend -> Fronte
 This project can now be started from the repository root with Docker only.
 
 1. Clone repo:
-   - `git clone https://github.com/marc-bhunu/gsu-chatbot-assessment.git`
-   - `cd gsu-chatbot-assessment`
+   - `git clone https://github.com/marc-bhunu/naomi-chat-app.git`
+   - `cd naomi-chat-app`
 2. Create a root `.env` file from the example:
    - `rename .env.example to .env and replace your_google_gemini_api_key_here with the actual api key from gemini`
    - Set `GEMINI_API_KEY` to your Google Gemini API key. From Google AI Studio dashboard. Click Generate API Key on the bottom left, and create a new project from the modal prompt and then generate the key.
@@ -55,7 +55,7 @@ If you only want to stop the stack later:
 - Chat and vector-based features require a valid `GEMINI_API_KEY`.
 
 ## API documentation
-Detailed endpoint documentation is available in [docs/api-documentation.md](D:/code/gsu-chatbot-assessment/docs/api-documentation.md).
+Detailed endpoint documentation is available in [docs/api-documentation.md](D:/code/baomi-chat-app/docs/api-documentation.md).
 
 ## Challenges faced
 - Managing conversation context and token limits.  
